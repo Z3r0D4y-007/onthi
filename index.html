@@ -48,7 +48,7 @@ input[type=file]{display:none}
 .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;font-size:.92rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:5px 10px;font-size:.8rem;border-radius:8px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:5px 10px;font-size:.8rem;border-radius:8px;font-weight:500;cursor:pointer}
 .btn.ghost:hover{border-color:var(--accent);color:var(--text)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--border);cursor:pointer;background:var(--surface);color:var(--text);font-size:.88rem}
@@ -82,10 +82,10 @@ input[type=number]{width:90px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .score{text-align:center;padding:20px}
 .score h2{font-size:2.2rem;margin:4px 0}
-.hidden{display:none}
+.hidden{display:none !important}
 .filelist{font-size:.85rem;color:var(--muted);margin-top:8px}
 
-/* Difficulty styles */
+/* Difficulty badge & filter styles */
 .diff-badge{
   display:inline-flex;align-items:center;
   font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;
@@ -96,29 +96,97 @@ input[type=number]{width:90px}
 .diff-vd{color:var(--d-vd);background:color-mix(in srgb,var(--d-vd) 14%,var(--surface));border-color:color-mix(in srgb,var(--d-vd) 35%,transparent)}
 .diff-vdc{color:var(--d-vdc);background:color-mix(in srgb,var(--d-vdc) 14%,var(--surface));border-color:color-mix(in srgb,var(--d-vdc) 35%,transparent)}
 .diff-unk{color:var(--d-unk);background:color-mix(in srgb,var(--d-unk) 12%,var(--surface));border-color:var(--border)}
-.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-@media (max-width:560px){.diff-grid{grid-template-columns:repeat(2,1fr)}}
-.diff-box{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:5px}
-.diff-box label{font-size:.79rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:4px}
-.diff-box input[type=number]{width:100%;background:var(--surface);padding:6px 8px;font-size:.9rem}
-.diff-pct{color:var(--muted);font-weight:400;font-size:.74rem}
-.diff-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:10px;background:var(--border);gap:1px}
+
+/* New button-based difficulty picker */
+.diff-picker{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.diff-option{
+  --dc:var(--accent);
+  border:1.5px solid var(--border);border-radius:12px;background:var(--bg);
+  padding:10px 12px;transition:border-color .15s,background .15s;
+}
+.diff-option.active{
+  border-color:var(--dc);
+  background:color-mix(in srgb,var(--dc) 8%,var(--surface));
+}
+.diff-option-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.diff-toggle-btn{
+  display:flex;align-items:center;gap:10px;flex:1;min-width:190px;
+  border:none;background:transparent;color:var(--text);padding:2px 0;
+  text-align:left;cursor:pointer;font-family:inherit;
+}
+.diff-check{
+  width:20px;height:20px;border-radius:6px;flex-shrink:0;
+  border:1.5px solid var(--border);background:var(--surface);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;color:#fff;transition:all .15s;
+}
+.diff-option.active .diff-check{
+  background:var(--dc);border-color:var(--dc);
+}
+.diff-label-wrap{display:flex;flex-direction:column;gap:1px}
+.diff-name{font-size:.95rem;font-weight:700;color:var(--text)}
+.diff-option.active .diff-name{color:var(--dc)}
+.diff-sub{font-size:.78rem;color:var(--muted);line-height:1.3}
+.diff-controls{
+  display:none;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.diff-option.active .diff-controls{display:flex}
+.stepper{
+  display:inline-flex;align-items:center;border:1px solid var(--border);
+  border-radius:9px;background:var(--surface);overflow:hidden;
+}
+.step-btn{
+  width:30px;height:32px;border:none;background:transparent;color:var(--text);
+  font-size:1rem;font-weight:600;cursor:pointer;
+}
+.step-btn:hover{background:var(--bg)}
+.stepper input[type=number]{
+  width:56px;border:none;background:transparent;text-align:center;
+  padding:4px 2px;font-size:.94rem;font-weight:600;border-radius:0;
+  -moz-appearance:textfield;
+}
+.stepper input[type=number]::-webkit-inner-spin-button,
+.stepper input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.q-unit{font-size:.83rem;color:var(--muted)}
+.diff-quick{
+  display:none;gap:5px;flex-wrap:wrap;margin-top:8px;padding-left:30px;align-items:center;
+}
+.diff-option.active .diff-quick{display:flex}
+.q-pill{
+  padding:3px 10px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font-size:.78rem;cursor:pointer;
+}
+.q-pill:hover{border-color:var(--dc);color:var(--text)}
+.q-pill.sel{background:var(--dc);border-color:var(--dc);color:#fff;font-weight:600}
+.diff-summary{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--border);
+  font-size:.86rem;display:flex;flex-direction:column;gap:6px;
+}
+.diff-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--border);gap:1px}
 .diff-bar span{height:100%;display:block;transition:width .2s}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .round-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .round-tag{font-size:.73rem;padding:1px 7px;border-radius:999px;font-weight:600}
 .breakdown-list{margin-top:16px;text-align:left;border-top:1px solid var(--border);padding-top:14px}
 .breakdown-item{display:grid;grid-template-columns:108px 1fr 78px;align-items:center;gap:10px;margin-bottom:9px;font-size:.86rem}
-@media (max-width:480px){.breakdown-item{grid-template-columns:96px 1fr 68px;gap:8px;font-size:.82rem}}
+@media (max-width:480px){
+  .breakdown-item{grid-template-columns:96px 1fr 68px;gap:8px;font-size:.82rem}
+  .diff-quick{padding-left:0}
+  .diff-controls{width:100%;justify-content:flex-end}
+}
 .breakdown-track{height:8px;background:var(--border);border-radius:999px;overflow:hidden}
 .breakdown-fill{height:100%;border-radius:999px}
 .warn-note{color:var(--d-vd);font-size:.83rem;margin-top:6px}
+.bad-note{color:var(--bad);font-size:.83rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>📚 Ôn Tập Thi Thử</h1>
-  <div class="sub">Tải tài liệu lên để tự động tạo câu hỏi ôn tập theo mức độ và tóm tắt lý thuyết</div>
+  <div class="sub">Tải tài liệu lên, chọn mức độ & số câu muốn làm, hoặc tổng hợp lý thuyết</div>
 
   <div class="tabs">
     <button class="tab-btn active" id="tabBtnQuiz">📝 Làm bài thi thử</button>
@@ -141,52 +209,30 @@ input[type=number]{width:90px}
 
   <div id="quizTab">
     <div id="quizSetup" class="card hidden">
-      <div style="font-weight:600;margin-bottom:10px">Tổng số câu hỏi muốn ôn tập:</div>
-      <div class="row">
-        <input type="number" id="totalCount" min="1" max="300" value="40" placeholder="VD: 40">
-        <span class="muted">câu (hệ thống tự chia thành nhiều lượt và trộn đều độ khó)</span>
-      </div>
+      <div style="font-weight:600">Chọn độ khó và số câu muốn làm:</div>
+      <div class="muted" style="margin-top:3px">Bấm nút độ khó để bật/tắt (có thể chọn 1 hoặc nhiều mức độ cùng lúc).</div>
 
-      <div style="font-weight:600;margin:16px 0 8px">Phân loại độ khó câu hỏi:</div>
-      <div class="row" id="diffPresets">
-        <span class="chip sel" data-preset="exam">Chuẩn đề thi</span>
-        <span class="chip" data-preset="basic">Cơ bản (ôn nền)</span>
-        <span class="chip" data-preset="hard">Nâng cao</span>
-        <span class="chip" data-preset="custom">Tự chỉnh</span>
+      <div class="diff-picker" id="diffPicker"></div>
+
+      <div class="diff-summary" id="diffSummaryBox">
+        <div id="diffHint"></div>
+        <div class="diff-bar hidden" id="diffPreviewBar"></div>
       </div>
-      <div class="diff-grid">
-        <div class="diff-box">
-          <label for="diffNB"><span style="color:var(--d-nb)">Nhận biết</span><span class="diff-pct" id="pctNB">30%</span></label>
-          <input type="number" id="diffNB" min="0" max="300" value="12">
-        </div>
-        <div class="diff-box">
-          <label for="diffTH"><span style="color:var(--d-th)">Thông hiểu</span><span class="diff-pct" id="pctTH">35%</span></label>
-          <input type="number" id="diffTH" min="0" max="300" value="14">
-        </div>
-        <div class="diff-box">
-          <label for="diffVD"><span style="color:var(--d-vd)">Vận dụng</span><span class="diff-pct" id="pctVD">25%</span></label>
-          <input type="number" id="diffVD" min="0" max="300" value="10">
-        </div>
-        <div class="diff-box">
-          <label for="diffVDC"><span style="color:var(--d-vdc)">Vận dụng cao</span><span class="diff-pct" id="pctVDC">10%</span></label>
-          <input type="number" id="diffVDC" min="0" max="300" value="4">
-        </div>
-      </div>
-      <div class="diff-bar" id="diffPreviewBar"></div>
-      <div class="muted" id="diffHint" style="margin-top:6px"></div>
 
       <div style="font-weight:600;margin:16px 0 10px">Số câu mỗi lượt làm bài:</div>
       <div class="row" id="countChips">
         <span class="chip" data-n="10">10 câu</span>
         <span class="chip sel" data-n="20">20 câu</span>
         <span class="chip" data-n="50">50 câu</span>
+        <span class="chip" data-n="all">Tất cả 1 lượt</span>
       </div>
       <div class="row" style="margin-top:10px">
         <span class="muted">Hoặc tùy chỉnh:</span>
-        <input type="number" id="customCount" min="1" max="100" placeholder="VD: 30">
+        <input type="number" id="customCount" min="1" max="300" placeholder="VD: 15">
       </div>
-      <div style="margin-top:16px">
-        <button class="btn" id="genQuizBtn">Tạo bộ câu hỏi</button>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="genQuizBtn">Tạo 20 câu hỏi</button>
+        <button class="btn secondary hidden" id="appendQuizBtn">➕ Tạo thêm 20 câu</button>
       </div>
     </div>
     <div id="quizStatus" class="card hidden"></div>
@@ -209,29 +255,52 @@ const WORKER_URL = "https://holy-fog-fc14.phucbuithanh999.workers.dev";
 
 const DIFF_LEVELS = ["Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"];
 const DIFF_UNKNOWN = "Chưa phân loại";
+const QUICK_COUNTS = [5, 10, 15, 20, 30, 50];
+const MAX_TOTAL_QUESTIONS = 300;
 const DIFF_META = {
-  "Nhận biết": { short: "NB", cls: "diff-nb", color: "var(--d-nb)", desc: "khái niệm, định nghĩa, thuật ngữ, thông số, dữ kiện nêu trực tiếp trong tài liệu" },
-  "Thông hiểu": { short: "TH", cls: "diff-th", color: "var(--d-th)", desc: "giải thích bản chất, mục đích, so sánh/phân biệt các khái niệm, suy luận 1 bước từ tài liệu" },
-  "Vận dụng": { short: "VD", cls: "diff-vd", color: "var(--d-vd)", desc: "áp dụng công thức, quy tắc, cơ chế vào tình huống/bài toán cụ thể để tính toán hoặc chọn cách xử lý đúng" },
-  "Vận dụng cao": { short: "VDC", cls: "diff-vdc", color: "var(--d-vdc)", desc: "tổng hợp nhiều kiến thức, phân tích sâu, phát hiện ngoại lệ/lỗi hoặc đánh giá giải pháp tối ưu qua nhiều bước suy luận" },
-  "Chưa phân loại": { short: "?", cls: "diff-unk", color: "var(--d-unk)", desc: "" }
+  "Nhận biết": {
+    short: "NB",
+    cls: "diff-nb",
+    color: "var(--d-nb)",
+    hint: "Khái niệm, định nghĩa, thuật ngữ, dữ kiện nêu trực tiếp",
+    desc: "khái niệm, định nghĩa, thuật ngữ, thông số, dữ kiện nêu trực tiếp trong tài liệu"
+  },
+  "Thông hiểu": {
+    short: "TH",
+    cls: "diff-th",
+    color: "var(--d-th)",
+    hint: "Giải thích bản chất, so sánh, suy luận ngắn 1 bước",
+    desc: "giải thích bản chất, mục đích, so sánh/phân biệt các khái niệm, suy luận 1 bước từ tài liệu"
+  },
+  "Vận dụng": {
+    short: "VD",
+    cls: "diff-vd",
+    color: "var(--d-vd)",
+    hint: "Áp dụng công thức, quy tắc vào bài toán / tình huống cụ thể",
+    desc: "áp dụng công thức, quy tắc, cơ chế vào tình huống/bài toán cụ thể để tính toán hoặc chọn cách xử lý đúng"
+  },
+  "Vận dụng cao": {
+    short: "VDC",
+    cls: "diff-vdc",
+    color: "var(--d-vdc)",
+    hint: "Tổng hợp nhiều ý, phân tích sâu, suy luận đa bước",
+    desc: "tổng hợp nhiều kiến thức, phân tích sâu, phát hiện ngoại lệ/lỗi hoặc đánh giá giải pháp tối ưu qua nhiều bước suy luận"
+  },
+  "Chưa phân loại": {
+    short: "?",
+    cls: "diff-unk",
+    color: "var(--d-unk)",
+    hint: "",
+    desc: ""
+  }
 };
-const DIFF_INPUT_IDS = {
-  "Nhận biết": "diffNB",
-  "Thông hiểu": "diffTH",
-  "Vận dụng": "diffVD",
-  "Vận dụng cao": "diffVDC"
-};
-const DIFF_PCT_IDS = {
-  "Nhận biết": "pctNB",
-  "Thông hiểu": "pctTH",
-  "Vận dụng": "pctVD",
-  "Vận dụng cao": "pctVDC"
-};
-const DIFF_PRESETS = {
-  exam: { "Nhận biết": 0.30, "Thông hiểu": 0.35, "Vận dụng": 0.25, "Vận dụng cao": 0.10 },
-  basic: { "Nhận biết": 0.50, "Thông hiểu": 0.35, "Vận dụng": 0.15, "Vận dụng cao": 0 },
-  hard: { "Nhận biết": 0.10, "Thông hiểu": 0.25, "Vận dụng": 0.40, "Vận dụng cao": 0.25 }
+
+// Trạng thái nút chọn độ khó (mặc định chỉ bật 1 nút để tự chọn, không tự chia)
+const diffSelection = {
+  "Nhận biết": { active: true, count: 20 },
+  "Thông hiểu": { active: false, count: 10 },
+  "Vận dụng": { active: false, count: 10 },
+  "Vận dụng cao": { active: false, count: 5 }
 };
 
 let docText = "";
@@ -239,8 +308,7 @@ let fileName = "";
 let quizQuestions = [];
 let quizIndex = 0, quizScore = 0;
 let quizAnswers = [];
-let selectedCount = 20;
-let activeDiffPreset = "exam";
+let selectedCount = 20; // số nguyên hoặc "all"
 let activeDiffFilter = "ALL";
 let currentModeLabel = "";
 let questionPool = [];
@@ -251,6 +319,7 @@ let currentSubjectId = null;
 let savedSubjects = [];
 let lastUsedModel = "";
 let lastWorkerSupportsDiff = null;
+let isGeneratingQuiz = false;
 
 const STORAGE_KEY = "ontap_subjects_v1";
 const META_KEY = "ontap_meta_v1";
@@ -290,79 +359,197 @@ function diffBadgeHtml(diff) {
   return `<span class="diff-badge ${DIFF_META[d].cls}">${esc(d)}</span>`;
 }
 
-// Allocate integer total across DIFF_LEVELS using Largest Remainder Method
-function allocateByWeights(total, weightsObj) {
-  const out = {};
-  DIFF_LEVELS.forEach(lvl => { out[lvl] = 0; });
-  const t = Math.max(0, Math.round(total));
-  if (t === 0) return out;
-  let sumW = 0;
-  DIFF_LEVELS.forEach(lvl => { sumW += Math.max(0, Number(weightsObj[lvl]) || 0); });
-  if (sumW <= 0) {
-    return allocateByWeights(t, DIFF_PRESETS.exam);
-  }
-  const remainders = [];
-  let assigned = 0;
-  DIFF_LEVELS.forEach((lvl, idx) => {
-    const exact = (Math.max(0, Number(weightsObj[lvl]) || 0) / sumW) * t;
-    const base = Math.floor(exact);
-    out[lvl] = base;
-    assigned += base;
-    remainders.push({ lvl, rem: exact - base, idx });
-  });
-  let left = t - assigned;
-  remainders.sort((a, b) => (b.rem - a.rem) || (a.idx - b.idx));
-  for (let i = 0; i < left; i++) {
-    out[remainders[i % remainders.length].lvl]++;
-  }
-  return out;
-}
-
-function getDiffCountsFromInputs() {
-  const counts = {};
+function getSelectedQuota() {
+  const quota = {};
   let sum = 0;
   DIFF_LEVELS.forEach(lvl => {
-    const v = Math.max(0, parseInt($(DIFF_INPUT_IDS[lvl]).value, 10) || 0);
-    counts[lvl] = v;
-    sum += v;
+    const st = diffSelection[lvl];
+    const n = st.active ? Math.max(0, Math.floor(Number(st.count) || 0)) : 0;
+    quota[lvl] = n;
+    sum += n;
   });
-  return { counts, sum };
+  return { quota, sum };
 }
 
-function setDiffInputs(counts) {
-  DIFF_LEVELS.forEach(lvl => {
-    $(DIFF_INPUT_IDS[lvl]).value = Math.max(0, Math.round(counts[lvl] || 0));
+function buildDiffPicker() {
+  const container = $("diffPicker");
+  container.innerHTML = DIFF_LEVELS.map((lvl, idx) => {
+    const meta = DIFF_META[lvl];
+    const st = diffSelection[lvl];
+    return `
+    <div class="diff-option ${st.active ? "active" : ""}" data-idx="${idx}" style="--dc:${meta.color}">
+      <div class="diff-option-head">
+        <button type="button" class="diff-toggle-btn" data-toggle-idx="${idx}" aria-pressed="${st.active ? "true" : "false"}">
+          <span class="diff-check">${st.active ? "✓" : ""}</span>
+          <span class="diff-label-wrap">
+            <span class="diff-name">${esc(lvl)}</span>
+            <span class="diff-sub">${esc(meta.hint)}</span>
+          </span>
+        </button>
+        <div class="diff-controls">
+          <div class="stepper">
+            <button type="button" class="step-btn" data-step="-5" data-idx="${idx}" title="Giảm 5">−</button>
+            <input type="number" min="1" max="${MAX_TOTAL_QUESTIONS}" value="${st.count}" data-count-idx="${idx}" aria-label="Số câu ${esc(lvl)}">
+            <button type="button" class="step-btn" data-step="5" data-idx="${idx}" title="Tăng 5">+</button>
+          </div>
+          <span class="q-unit">câu</span>
+        </div>
+      </div>
+      <div class="diff-quick">
+        <span class="muted" style="font-size:.76rem">Chọn nhanh:</span>
+        ${QUICK_COUNTS.map(n =>
+          `<button type="button" class="q-pill ${st.count === n ? "sel" : ""}" data-quick-idx="${idx}" data-val="${n}">${n}</button>`
+        ).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  // Toggle difficulty on/off
+  container.querySelectorAll("[data-toggle-idx]").forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.dataset.toggleIdx, 10);
+      const lvl = DIFF_LEVELS[idx];
+      diffSelection[lvl].active = !diffSelection[lvl].active;
+      if (diffSelection[lvl].active && (!diffSelection[lvl].count || diffSelection[lvl].count < 1)) {
+        diffSelection[lvl].count = 10;
+      }
+      syncDiffPickerUI();
+    };
   });
-  updateDiffPreview();
+
+  // Stepper buttons (-5 / +5)
+  container.querySelectorAll(".step-btn").forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.dataset.idx, 10);
+      const delta = parseInt(btn.dataset.step, 10);
+      const lvl = DIFF_LEVELS[idx];
+      const cur = Math.max(0, parseInt(diffSelection[lvl].count, 10) || 0);
+      let next = cur + delta;
+      if (next < 1) next = 1;
+      if (next > MAX_TOTAL_QUESTIONS) next = MAX_TOTAL_QUESTIONS;
+      diffSelection[lvl].count = next;
+      syncDiffPickerUI();
+    };
+  });
+
+  // Direct numeric input
+  container.querySelectorAll("[data-count-idx]").forEach(inp => {
+    inp.oninput = () => {
+      const idx = parseInt(inp.dataset.countIdx, 10);
+      const lvl = DIFF_LEVELS[idx];
+      const v = parseInt(inp.value, 10);
+      diffSelection[lvl].count = Number.isFinite(v) ? Math.min(MAX_TOTAL_QUESTIONS, Math.max(0, v)) : 0;
+      syncDiffQuickPills(idx);
+      updateDiffSummary();
+    };
+    inp.onblur = () => {
+      const idx = parseInt(inp.dataset.countIdx, 10);
+      const lvl = DIFF_LEVELS[idx];
+      if (!diffSelection[lvl].count || diffSelection[lvl].count < 1) {
+        diffSelection[lvl].count = 1;
+      }
+      inp.value = diffSelection[lvl].count;
+      syncDiffQuickPills(idx);
+      updateDiffSummary();
+    };
+  });
+
+  // Quick count pills
+  container.querySelectorAll(".q-pill").forEach(pill => {
+    pill.onclick = () => {
+      const idx = parseInt(pill.dataset.quickIdx, 10);
+      const lvl = DIFF_LEVELS[idx];
+      diffSelection[lvl].active = true;
+      diffSelection[lvl].count = parseInt(pill.dataset.val, 10);
+      syncDiffPickerUI();
+    };
+  });
+
+  updateDiffSummary();
 }
 
-function updateDiffPreview() {
-  const { counts, sum } = getDiffCountsFromInputs();
-  const bar = $("diffPreviewBar");
-  bar.innerHTML = "";
-  DIFF_LEVELS.forEach(lvl => {
-    const pct = sum > 0 ? Math.round((counts[lvl] / sum) * 100) : 0;
-    $(DIFF_PCT_IDS[lvl]).textContent = `${pct}%`;
-    if (sum > 0 && counts[lvl] > 0) {
-      const seg = document.createElement("span");
-      seg.style.width = `${(counts[lvl] / sum) * 100}%`;
-      seg.style.background = DIFF_META[lvl].color;
-      seg.title = `${lvl}: ${counts[lvl]} câu (${pct}%)`;
-      bar.appendChild(seg);
-    }
+function syncDiffQuickPills(idx) {
+  const lvl = DIFF_LEVELS[idx];
+  const val = diffSelection[lvl].count;
+  document.querySelectorAll(`.q-pill[data-quick-idx="${idx}"]`).forEach(p => {
+    p.classList.toggle("sel", parseInt(p.dataset.val, 10) === val);
   });
+}
+
+function syncDiffPickerUI() {
+  DIFF_LEVELS.forEach((lvl, idx) => {
+    const st = diffSelection[lvl];
+    const card = document.querySelector(`.diff-option[data-idx="${idx}"]`);
+    if (!card) return;
+    card.classList.toggle("active", st.active);
+    const tBtn = card.querySelector("[data-toggle-idx]");
+    if (tBtn) tBtn.setAttribute("aria-pressed", st.active ? "true" : "false");
+    const chk = card.querySelector(".diff-check");
+    if (chk) chk.textContent = st.active ? "✓" : "";
+    const inp = card.querySelector(`[data-count-idx="${idx}"]`);
+    if (inp && Number(inp.value) !== st.count) inp.value = st.count;
+    syncDiffQuickPills(idx);
+  });
+  updateDiffSummary();
+}
+
+function updateDiffSummary() {
+  const { quota, sum } = getSelectedQuota();
   const hint = $("diffHint");
+  const bar = $("diffPreviewBar");
+  const genBtn = $("genQuizBtn");
+  const appendBtn = $("appendQuizBtn");
+
+  const activeLevels = DIFF_LEVELS.filter(l => quota[l] > 0);
+  const canSubmit = !isGeneratingQuiz && sum >= 1 && sum <= MAX_TOTAL_QUESTIONS;
+
   if (sum === 0) {
     hint.className = "warn-note";
-    hint.textContent = "⚠️ Cần ít nhất 1 câu hỏi cho một mức độ.";
-  } else if (sum > 300) {
-    hint.className = "warn-note";
-    hint.textContent = `⚠️ Tổng đang là ${sum} câu (vượt tối đa 300 câu). Vui lòng giảm bớt.`;
-  } else {
-    hint.className = "muted";
-    const parts = DIFF_LEVELS.filter(l => counts[l] > 0).map(l => `${DIFF_META[l].short}: ${counts[l]}`);
-    hint.textContent = `Tổng ${sum} câu (${parts.join(" · ")}). Để 0 nếu muốn bỏ qua mức độ đó.`;
+    hint.textContent = "⚠️ Chưa chọn độ khó nào (hoặc số câu đang bằng 0). Hãy bấm chọn ít nhất 1 nút ở trên.";
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    genBtn.textContent = "Tạo bộ câu hỏi";
+    genBtn.disabled = true;
+    appendBtn.classList.add("hidden");
+    appendBtn.disabled = true;
+    return;
   }
+
+  const parts = activeLevels.map(l => `${l}: ${quota[l]}`).join(" · ");
+  if (sum > MAX_TOTAL_QUESTIONS) {
+    hint.className = "bad-note";
+    hint.textContent = `⚠️ Tổng đang là ${sum} câu (${parts}) — vượt tối đa ${MAX_TOTAL_QUESTIONS} câu/lần. Hãy giảm bớt.`;
+    genBtn.textContent = `Tạo ${sum} câu hỏi`;
+    genBtn.disabled = true;
+  } else {
+    hint.className = "";
+    hint.innerHTML = `Đã chọn <b>${sum} câu</b> <span class="muted">(${esc(parts)})</span>`;
+    genBtn.textContent = questionPool.length ? `Tạo mới ${sum} câu hỏi` : `Tạo ${sum} câu hỏi`;
+    genBtn.disabled = !canSubmit;
+  }
+
+  bar.classList.remove("hidden");
+  bar.innerHTML = activeLevels.map(l => {
+    const pct = (quota[l] / sum) * 100;
+    return `<span style="width:${pct}%;background:${DIFF_META[l].color}" title="${esc(l)}: ${quota[l]} câu"></span>`;
+  }).join("");
+
+  if (questionPool.length > 0) {
+    appendBtn.classList.remove("hidden");
+    appendBtn.textContent = `➕ Tạo thêm ${sum} câu`;
+    appendBtn.disabled = !canSubmit || (questionPool.length + sum > MAX_TOTAL_QUESTIONS);
+    if (questionPool.length + sum > MAX_TOTAL_QUESTIONS && sum <= MAX_TOTAL_QUESTIONS) {
+      hint.innerHTML += `<div class="warn-note">Lưu ý: bộ hiện có ${questionPool.length} câu, tạo thêm chỉ tối đa ${Math.max(0, MAX_TOTAL_QUESTIONS - questionPool.length)} câu nữa.</div>`;
+    }
+  } else {
+    appendBtn.classList.add("hidden");
+  }
+}
+
+function getEffectiveRoundSize(totalNew) {
+  if (selectedCount === "all") return Math.max(1, totalNew);
+  const n = parseInt(selectedCount, 10);
+  return Math.max(1, Math.min(MAX_TOTAL_QUESTIONS, Number.isFinite(n) ? n : 20));
 }
 
 function countPoolByDiff(list) {
@@ -388,7 +575,7 @@ function interleaveByDifficulty(list) {
   const result = [];
   const activeKeys = keys.filter(k => buckets[k].length > 0);
   if (!activeKeys.length) return [];
-  // Distribute each bucket evenly across positions [0..total-1]
+  if (activeKeys.length === 1) return buckets[activeKeys[0]];
   const slots = [];
   activeKeys.forEach(k => {
     const arr = buckets[k];
@@ -417,11 +604,11 @@ function cleanAndParseJSON(raw) {
   try {
     return JSON.parse(s);
   } catch (_) {
-    let out = "", inStr = false, esc = false;
+    let out = "", inStr = false, escFlag = false;
     for (let i = 0; i < s.length; i++) {
       const ch = s[i];
-      if (esc) { out += ch; esc = false; continue; }
-      if (ch === "\\") { out += ch; esc = true; continue; }
+      if (escFlag) { out += ch; escFlag = false; continue; }
+      if (ch === "\\") { out += ch; escFlag = true; continue; }
       if (ch === '"') { inStr = !inStr; out += ch; continue; }
       if (inStr) {
         if (ch === "\n") out += "\\n";
@@ -513,14 +700,17 @@ function loadAll() {
       if (s) { currentSubjectId = s.id; applySubjectData(s); renderSavedList(); }
     }
   } catch (e) { savedSubjects = []; }
+  updateDiffSummary();
 }
 
 function persistAll() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedSubjects));
     localStorage.setItem(META_KEY, JSON.stringify({ currentSubjectId }));
+    return true;
   } catch (e) {
-    alert("Bộ nhớ trình duyệt đã đầy (do lưu nhiều file lớn). Hãy xóa bớt tài liệu cũ.");
+    alert("Bộ nhớ trình duyệt đã đầy (do lưu nhiều file lớn). Hãy xóa bớt tài liệu cũ trong mục Tài liệu đã lưu.");
+    return false;
   }
 }
 
@@ -571,6 +761,7 @@ function applySubjectData(s) {
   }
   if (questionPool.length) renderRounds();
   if (theoryItems.length) renderTheoryItems(theoryItems);
+  updateDiffSummary();
 }
 
 function openSubject(id) {
@@ -619,7 +810,11 @@ function switchTab(which) {
 $("dropZone").onclick = () => $("fileInput").click();
 $("dropZone").ondragover = e => { e.preventDefault(); };
 $("dropZone").ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
-$("fileInput").onchange = e => { if (e.target.files[0]) handleFile(e.target.files[0]); };
+$("fileInput").onchange = e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (file) handleFile(file);
+};
 
 async function handleFile(file) {
   const status = $("fileStatus");
@@ -634,7 +829,7 @@ async function handleFile(file) {
     else { status.textContent = "⚠️ Định dạng không hỗ trợ. Dùng PDF, DOCX, PPTX hoặc TXT."; return; }
 
     docText = text.trim();
-    if (!docText) { status.textContent = "⚠️ Không đọc được nội dung văn bản từ file này."; return; }
+    if (!docText) { status.textContent = "⚠️ Không đọc được nội dung văn bản từ file này (file có thể là ảnh scan không có chữ)."; return; }
     fileName = file.name;
     questionPool = []; rounds = []; theoryItems = []; quizQuestions = []; quizAnswers = [];
     currentRound = null; currentModeLabel = ""; activeDiffFilter = "ALL";
@@ -646,6 +841,7 @@ async function handleFile(file) {
     $("theoryStatus").classList.add("hidden");
     currentSubjectId = "subj_" + Date.now();
     saveCurrentSubject();
+    updateDiffSummary();
   } catch (err) {
     status.textContent = "❌ Lỗi khi đọc file: " + (err?.message || err);
   }
@@ -676,7 +872,7 @@ async function extractPptx(file) {
   const zip = await JSZip.loadAsync(buf);
   const slideFiles = Object.keys(zip.files)
     .filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))
-    .sort((a, b) => parseInt(a.match(/slide(\d+)\.xml/)[1]) - parseInt(b.match(/slide(\d+)\.xml/)[1]));
+    .sort((a, b) => parseInt(a.match(/slide(\d+)\.xml/)[1], 10) - parseInt(b.match(/slide(\d+)\.xml/)[1], 10));
   const parser = new DOMParser();
   let out = [];
   for (const f of slideFiles) {
@@ -693,66 +889,12 @@ async function extractPptx(file) {
   return out.join("\n");
 }
 
-// ---- Difficulty preset & count sync ----
-function selectDiffPreset(preset) {
-  activeDiffPreset = preset;
-  document.querySelectorAll("#diffPresets .chip").forEach(c => {
-    c.classList.toggle("sel", c.dataset.preset === preset);
-  });
-  if (preset !== "custom" && DIFF_PRESETS[preset]) {
-    const total = Math.max(1, Math.min(300, parseInt($("totalCount").value, 10) || 40));
-    setDiffInputs(allocateByWeights(total, DIFF_PRESETS[preset]));
-  } else if (preset === "custom") {
-    updateDiffPreview();
-    $("diffNB").focus();
-  }
-}
-
-document.querySelectorAll("#diffPresets .chip").forEach(chip => {
-  chip.onclick = () => selectDiffPreset(chip.dataset.preset);
-});
-
-$("totalCount").oninput = () => {
-  const val = parseInt($("totalCount").value, 10);
-  if (!val || val < 1) return;
-  const clamped = Math.min(300, val);
-  if (activeDiffPreset !== "custom" && DIFF_PRESETS[activeDiffPreset]) {
-    setDiffInputs(allocateByWeights(clamped, DIFF_PRESETS[activeDiffPreset]));
-  } else {
-    const { counts, sum } = getDiffCountsFromInputs();
-    setDiffInputs(allocateByWeights(clamped, sum > 0 ? counts : DIFF_PRESETS.exam));
-  }
-};
-
-$("totalCount").onchange = () => {
-  const val = Math.max(1, Math.min(300, parseInt($("totalCount").value, 10) || 40));
-  $("totalCount").value = val;
-  if (activeDiffPreset !== "custom" && DIFF_PRESETS[activeDiffPreset]) {
-    setDiffInputs(allocateByWeights(val, DIFF_PRESETS[activeDiffPreset]));
-  } else {
-    const { counts, sum } = getDiffCountsFromInputs();
-    setDiffInputs(allocateByWeights(val, sum > 0 ? counts : DIFF_PRESETS.exam));
-  }
-};
-
-DIFF_LEVELS.forEach(lvl => {
-  $(DIFF_INPUT_IDS[lvl]).oninput = () => {
-    activeDiffPreset = "custom";
-    document.querySelectorAll("#diffPresets .chip").forEach(c => {
-      c.classList.toggle("sel", c.dataset.preset === "custom");
-    });
-    const { sum } = getDiffCountsFromInputs();
-    if (sum > 0) $("totalCount").value = Math.min(300, sum);
-    updateDiffPreview();
-  };
-});
-
-// ---- Quiz count chips ----
+// ---- Quiz count chips (per round) ----
 document.querySelectorAll("#countChips .chip").forEach(chip => {
   chip.onclick = () => {
     document.querySelectorAll("#countChips .chip").forEach(c => c.classList.remove("sel"));
     chip.classList.add("sel");
-    selectedCount = parseInt(chip.dataset.n, 10);
+    selectedCount = chip.dataset.n === "all" ? "all" : parseInt(chip.dataset.n, 10);
     $("customCount").value = "";
   };
 });
@@ -763,169 +905,200 @@ $("customCount").oninput = e => {
   }
 };
 
-// ---- Generate quiz with exact difficulty quotas ----
-$("genQuizBtn").onclick = async () => {
+// ---- Generate quiz (one focused difficulty level per batch for higher accuracy) ----
+$("genQuizBtn").onclick = () => generateQuiz(false);
+$("appendQuizBtn").onclick = () => generateQuiz(true);
+
+async function generateQuiz(appendMode) {
   if (!docText) { alert("Vui lòng tải tài liệu trước."); return; }
 
-  const rawDiff = getDiffCountsFromInputs();
-  if (rawDiff.sum <= 0) {
-    alert("Vui lòng nhập ít nhất 1 câu hỏi cho một mức độ.");
+  const { quota: targetQuota, sum: total } = getSelectedQuota();
+  if (total <= 0) {
+    alert("Vui lòng bấm chọn ít nhất 1 độ khó và nhập số câu lớn hơn 0.");
     return;
   }
-  const targetQuota = rawDiff.sum > 300 ? allocateByWeights(300, rawDiff.counts) : { ...rawDiff.counts };
-  const total = DIFF_LEVELS.reduce((acc, l) => acc + targetQuota[l], 0);
-  if (rawDiff.sum > 300) {
-    $("totalCount").value = 300;
-    setDiffInputs(targetQuota);
-  } else {
-    $("totalCount").value = total;
+  if (total > MAX_TOTAL_QUESTIONS) {
+    alert(`Tổng số câu mỗi lần tạo tối đa ${MAX_TOTAL_QUESTIONS} câu.`);
+    return;
+  }
+  if (appendMode && questionPool.length + total > MAX_TOTAL_QUESTIONS) {
+    alert(`Bộ hiện có ${questionPool.length} câu. Tổng không vượt quá ${MAX_TOTAL_QUESTIONS} câu.`);
+    return;
   }
 
-  const rSize = Math.max(1, Math.min(100, selectedCount || 20));
-  $("genQuizBtn").disabled = true;
+  isGeneratingQuiz = true;
+  updateDiffSummary();
   $("quizStatus").classList.remove("hidden");
   $("quizArea").innerHTML = "";
   $("quizRounds").innerHTML = "";
-  questionPool = [];
-  activeDiffFilter = "ALL";
-  currentRound = null;
-  currentModeLabel = "";
   lastUsedModel = "";
   lastWorkerSupportsDiff = null;
 
+  const basePool = appendMode ? questionPool.slice() : [];
+  const baseRounds = appendMode ? rounds.slice() : [];
+  const seenQuestions = new Set(
+    basePool.map(q => q.question.toLowerCase().replace(/\s+/g, " "))
+  );
+
+  const newlyAdded = [];
   const remainingQuota = { ...targetQuota };
-  const seenQuestions = new Set();
   const overflowPool = [];
   const baseBatchSize = 10;
-  let consecutiveFailures = 0;
-  let batchCount = 0;
-  const maxBatches = Math.ceil(total / 5) + 8;
   let lastErrMsg = "";
   let missingDiffFromServer = false;
-  let usedOverflowFallback = false;
+  let overflowUsedCount = 0;
 
   try {
-    while (questionPool.length < total && batchCount < maxBatches) {
-      batchCount++;
-      const remaining = total - questionPool.length;
-      const ask = Math.min(consecutiveFailures > 0 ? 5 : baseBatchSize, remaining);
-      const batchQuota = allocateByWeights(ask, remainingQuota);
-      const quotaEntries = DIFF_LEVELS.filter(l => batchQuota[l] > 0);
-      const quotaText = quotaEntries.map(l => `${batchQuota[l]} câu "${l}"`).join(", ");
-      const rubricText = quotaEntries.map(l => `- ${l}: ${DIFF_META[l].desc}.`).join("\n");
-      const retryNote = consecutiveFailures > 0 ? ` (tự thử lại lần ${consecutiveFailures})` : "";
-      $("quizStatus").innerHTML = `<span class="spin"></span>Đang tạo câu hỏi... (${questionPool.length}/${total}) — Đang lấy: ${esc(quotaText)}${retryNote}`;
+    const selectedLevels = DIFF_LEVELS.filter(l => targetQuota[l] > 0);
 
-      const avoidList = questionPool.slice(-12).map(q => q.question).join(" | ");
-      const prompt = `Dựa trên nội dung tài liệu dưới đây, hãy tạo chính xác ${ask} câu hỏi trắc nghiệm ôn tập MỚI (4 phương án, chỉ 1 đáp án đúng), không trùng lặp ý với các câu đã có, bao quát đều các phần nội dung.
+    for (const lvl of selectedLevels) {
+      let consecutiveFailures = 0;
+      let batchCount = 0;
+      const levelTarget = targetQuota[lvl];
+      const maxLevelBatches = Math.ceil(levelTarget / 5) + 5;
 
-Phân bổ CHÍNH XÁC số lượng câu theo từng mức độ tư duy:
-${quotaText}
+      while (remainingQuota[lvl] > 0 && batchCount < maxLevelBatches) {
+        batchCount++;
+        const ask = Math.min(consecutiveFailures > 0 ? 5 : baseBatchSize, remainingQuota[lvl]);
+        const retryNote = consecutiveFailures > 0 ? ` (tự thử lại lần ${consecutiveFailures})` : "";
+        $("quizStatus").innerHTML = `<span class="spin"></span>Đang tạo câu hỏi... (${newlyAdded.length}/${total}) — Mức <b>${esc(lvl)}</b> (còn ${remainingQuota[lvl]} câu)${retryNote}`;
 
-Tiêu chí phân loại mức độ (phải tuân thủ đúng, không gắn nhãn ngẫu nhiên):
-${rubricText}
+        const recentAll = basePool.concat(newlyAdded).slice(-15);
+        const avoidList = recentAll.map(q => q.question.slice(0, 120)).join(" | ");
+        const prompt = `Dựa trên nội dung tài liệu dưới đây, hãy tạo chính xác ${ask} câu hỏi trắc nghiệm ôn tập MỚI (4 phương án, chỉ 1 đáp án đúng), không trùng lặp ý với các câu đã có, bao quát đều các phần nội dung.
+
+YÊU CẦU MỨC ĐỘ TƯ DUY (BẮT BUỘC):
+- TẤT CẢ ${ask} câu hỏi đều PHẢI ở đúng mức độ: "${lvl}".
+- Tiêu chí cho "${lvl}": ${DIFF_META[lvl].desc}.
+- Không tạo câu dễ hơn hoặc khó hơn mức độ "${lvl}".
 
 ${avoidList ? `Tránh lặp lại các câu đã tạo: ${avoidList}` : ""}
-Yêu cầu bắt buộc:
+Yêu cầu định dạng bắt buộc:
 - Chỉ trả về mảng JSON hợp lệ (không thêm chữ ngoài JSON, không bọc markdown \`\`\`).
-- Trường "difficulty" chỉ dùng đúng giá trị trong: "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao".
+- Trường "difficulty" của TẤT CẢ câu phải là chuỗi "${lvl}".
 - Nếu trong câu có dấu ngoặc kép phải escape thành \\".
 Định dạng:
-[{"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"giải thích ngắn gọn","difficulty":"Nhận biết"}]
+[{"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"giải thích ngắn gọn","difficulty":"${lvl}"}]
 
 NỘI DUNG TÀI LIỆU:
 """
 ${docText.slice(0, 18000)}
 """`;
 
-      try {
-        const result = await callGeminiJSON(prompt, "quiz");
-        const rawBatch = Array.isArray(result) ? result : (result.questions || result.items || []);
-        const validBatch = rawBatch.map(normalizeQuestion).filter(Boolean);
-        const batchRem = { ...batchQuota };
-        let added = 0;
-        let overflowAdded = 0;
+        try {
+          const result = await callGeminiJSON(prompt, "quiz");
+          const rawBatch = Array.isArray(result) ? result : (result.questions || result.items || []);
+          const validBatch = rawBatch.map(normalizeQuestion).filter(Boolean);
+          let addedThisBatch = 0;
+          let overflowAdded = 0;
 
-        for (const q of validBatch) {
-          const key = q.question.toLowerCase().replace(/\s+/g, " ");
-          if (seenQuestions.has(key)) continue;
+          for (const q of validBatch) {
+            const key = q.question.toLowerCase().replace(/\s+/g, " ");
+            if (seenQuestions.has(key)) continue;
 
-          if (!q.difficulty) {
-            missingDiffFromServer = true;
-            const fbLvl = DIFF_LEVELS.find(l => batchRem[l] > 0) || DIFF_LEVELS.find(l => remainingQuota[l] > 0);
-            q.difficulty = fbLvl || "Thông hiểu";
-          }
+            if (!q.difficulty) {
+              missingDiffFromServer = true;
+              q.difficulty = lvl;
+            }
 
-          if (remainingQuota[q.difficulty] > 0) {
-            seenQuestions.add(key);
-            questionPool.push(q);
-            remainingQuota[q.difficulty]--;
-            if (batchRem[q.difficulty] > 0) batchRem[q.difficulty]--;
-            added++;
-            if (questionPool.length >= total) break;
-          } else if (overflowPool.length < total) {
-            // Lưu tạm câu hợp lệ nhưng dư mức độ để dự phòng nếu thiếu câu ở cuối
-            if (!overflowPool.some(x => x.key === key)) {
-              overflowPool.push({ key, q });
-              overflowAdded++;
+            if (q.difficulty === lvl && remainingQuota[lvl] > 0) {
+              seenQuestions.add(key);
+              newlyAdded.push(q);
+              remainingQuota[lvl]--;
+              addedThisBatch++;
+            } else if (overflowPool.length < total) {
+              if (!overflowPool.some(x => x.key === key)) {
+                overflowPool.push({ key, q });
+                overflowAdded++;
+              }
             }
           }
+
+          if (addedThisBatch > 0) {
+            consecutiveFailures = 0;
+          } else {
+            consecutiveFailures++;
+            lastErrMsg = overflowAdded > 0
+              ? `AI trả lệch khỏi mức "${lvl}".`
+              : "AI trả về câu hỏi trùng lặp hoặc không hợp lệ.";
+          }
+        } catch (err) {
+          consecutiveFailures++;
+          lastErrMsg = err?.message || String(err);
+          if (consecutiveFailures >= 3) break;
+          await sleep(1200);
         }
 
-        if (added > 0) {
-          consecutiveFailures = 0;
-        } else {
-          consecutiveFailures++;
-          lastErrMsg = overflowAdded > 0
-            ? "AI trả lệch mức độ so với yêu cầu."
-            : "AI trả về câu hỏi trùng lặp hoặc không hợp lệ.";
-        }
-      } catch (err) {
-        consecutiveFailures++;
-        lastErrMsg = err?.message || String(err);
         if (consecutiveFailures >= 3) break;
-        await sleep(1200);
       }
-      if (consecutiveFailures >= 3) break;
     }
 
-    // Nếu chưa đủ tổng số câu, bổ sung từ các câu hợp lệ dư mức độ
-    if (questionPool.length < total && overflowPool.length > 0) {
+    // Nếu AI trả thiếu câu đúng nhãn so với tổng yêu cầu, bù tạm bằng câu hợp lệ đã nhận
+    if (newlyAdded.length < total && overflowPool.length > 0) {
       for (const item of overflowPool) {
-        if (questionPool.length >= total) break;
+        if (newlyAdded.length >= total) break;
         if (!seenQuestions.has(item.key)) {
           seenQuestions.add(item.key);
-          questionPool.push(item.q);
-          usedOverflowFallback = true;
+          newlyAdded.push(item.q);
+          overflowUsedCount++;
         }
       }
     }
 
-    if (!questionPool.length) {
+    if (!newlyAdded.length) {
       throw new Error(lastErrMsg || "Không nhận được câu hỏi hợp lệ.");
     }
 
-    // Trộn xen kẽ đều các mức độ trước khi chia lượt
-    questionPool = interleaveByDifficulty(questionPool);
+    // Trộn đều các độ khó trong phần vừa tạo trước khi chia lượt
+    const mixedNew = interleaveByDifficulty(newlyAdded);
+    const rSize = getEffectiveRoundSize(mixedNew.length);
 
-    rounds = [];
-    for (let i = 0; i < questionPool.length; i += rSize) {
-      rounds.push({ start: i, end: Math.min(i + rSize, questionPool.length), done: false, score: 0 });
-    }
-
-    const actualCounts = countPoolByDiff(questionPool);
-    const diffSummary = DIFF_LEVELS.filter(l => actualCounts[l] > 0).map(l => `${DIFF_META[l].short}: ${actualCounts[l]}`).join(" · ");
-    const notes = [];
-    if (questionPool.length < total && lastErrMsg) {
-      notes.push(`⚠️ Đã tạo ${questionPool.length}/${total} câu (${esc(lastErrMsg)}).`);
+    if (appendMode) {
+      const startOffset = basePool.length;
+      questionPool = basePool.concat(mixedNew);
+      rounds = baseRounds;
+      for (let i = 0; i < mixedNew.length; i += rSize) {
+        rounds.push({
+          start: startOffset + i,
+          end: startOffset + Math.min(i + rSize, mixedNew.length),
+          done: false,
+          score: 0
+        });
+      }
     } else {
-      notes.push(`✅ Tạo xong ${questionPool.length} câu (${esc(diffSummary)})${lastUsedModel ? ` · model: ${esc(lastUsedModel)}` : ""}.`);
+      questionPool = mixedNew;
+      rounds = [];
+      for (let i = 0; i < questionPool.length; i += rSize) {
+        rounds.push({
+          start: i,
+          end: Math.min(i + rSize, questionPool.length),
+          done: false,
+          score: 0
+        });
+      }
     }
-    if (usedOverflowFallback) {
-      notes.push(`<div class="warn-note">ℹ️ Một số câu AI trả lệch nhẹ mức độ nên hệ thống đã bù bằng câu hợp lệ để đủ ${questionPool.length} câu.</div>`);
+
+    activeDiffFilter = "ALL";
+    currentRound = null;
+    currentModeLabel = "";
+
+    const newCounts = countPoolByDiff(mixedNew);
+    const diffSummary = DIFF_LEVELS.filter(l => newCounts[l] > 0)
+      .map(l => `${DIFF_META[l].short}: ${newCounts[l]}`)
+      .join(" · ");
+
+    const notes = [];
+    const actionWord = appendMode ? "Đã thêm" : "Tạo xong";
+    if (mixedNew.length < total && lastErrMsg) {
+      notes.push(`⚠️ ${actionWord} ${mixedNew.length}/${total} câu (${esc(lastErrMsg)}).`);
+    } else {
+      notes.push(`✅ ${actionWord} ${mixedNew.length} câu (${esc(diffSummary)})${lastUsedModel ? ` · model: ${esc(lastUsedModel)}` : ""}.`);
+    }
+    if (overflowUsedCount > 0) {
+      notes.push(`<div class="warn-note">ℹ️ Có ${overflowUsedCount} câu AI trả lệch nhẹ mức độ nên hệ thống giữ lại để bù đủ số câu.</div>`);
     }
     if (missingDiffFromServer && lastWorkerSupportsDiff === false) {
-      notes.push(`<div class="warn-note">⚠️ Worker hiện tại chưa trả trường độ khó (gắn tạm theo hạn ngạch). Hãy cập nhật <b>worker-v4.js</b> lên Cloudflare để AI phân loại chính xác.</div>`);
+      notes.push(`<div class="warn-note">⚠️ Worker hiện tại chưa trả trường độ khó (gắn tạm theo mức bạn chọn). Hãy deploy <b>worker-v4.js</b> lên Cloudflare để AI kiểm soát chính xác.</div>`);
     }
     $("quizStatus").innerHTML = notes.join(" ");
 
@@ -933,10 +1106,12 @@ ${docText.slice(0, 18000)}
     saveCurrentSubject();
   } catch (err) {
     $("quizStatus").innerHTML = "❌ Lỗi tạo câu hỏi: " + esc(err?.message || String(err));
+    if (appendMode && questionPool.length) renderRounds();
   } finally {
-    $("genQuizBtn").disabled = false;
+    isGeneratingQuiz = false;
+    updateDiffSummary();
   }
-};
+}
 
 function renderDiffStackBar(counts, total) {
   if (!total) return "";
@@ -990,7 +1165,7 @@ function renderRounds() {
     }).join("");
   } else {
     const filtered = questionPool.filter(q => getQuestionDiff(q) === activeDiffFilter);
-    const rSize = Math.max(1, Math.min(100, selectedCount || 20));
+    const rSize = getEffectiveRoundSize(filtered.length);
     bodyHtml = `
       <div class="row" style="justify-content:space-between;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--bg)">
         <div>
@@ -1288,7 +1463,7 @@ function renderTheoryItems(items) {
 }
 
 // Init
-updateDiffPreview();
+buildDiffPicker();
 loadAll();
 </script>
 </body>
